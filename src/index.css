@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  color: #111111;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle ambient shapes behind the frosted cards so the blur effect remains visible */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  width: 420px;
+  height: 420px;
+  background: #e2e5ec;
+  top: -80px;
+  left: -80px;
+}
+
+body::after {
+  width: 460px;
+  height: 460px;
+  background: #d8dce6;
+  bottom: -100px;
+  right: -80px;
+}
+
+h1, h2, h3, .brand, button {
+  font-family: 'Poppins', sans-serif;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e242b;
+  letter-spacing: -0.5px;
+  user-select: none;
+  -webkit-user-select: none;
+}
