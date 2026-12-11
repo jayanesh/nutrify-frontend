@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
-const API_BASE = 'https://nutrify-backend-6cvk.onrender.com/api/';
+const API_BASE = 'https://nutrify-backend-6cvk.onrender.com/api/users';
 
 // Helper to decode JWT payload without external libraries
 function parseJwt(token) {
