@@ -89,7 +89,7 @@ export default function App() {
       : { email: authForm.email, password: authForm.password };
 
     try {
-      const res = await fetch(`${API_BASE}users/${endpoint}`, {
+      const res = await fetch(`${API_BASE}users${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
