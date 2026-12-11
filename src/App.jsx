@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './App.css';
 
-const API_BASE = 'https://nutrify-backend-6cvk.onrender.com/api/users';
+const API_BASE = 'https://nutrify-backend-6cvk.onrender.com/api/';
 
 // Helper to decode JWT payload without external libraries
 function parseJwt(token) {
@@ -89,7 +89,7 @@ export default function App() {
       : { email: authForm.email, password: authForm.password };
 
     try {
-      const res = await fetch(`${API_BASE}${endpoint}`, {
+      const res = await fetch(`${API_BASE}users/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
