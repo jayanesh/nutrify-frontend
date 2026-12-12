@@ -155,7 +155,7 @@ export default function App() {
       return;
     }
     try {
-      const res = await fetch(`${API_BASE}/foods/${encodeURIComponent(searchQuery)}`);
+      const res = await fetch(`${API_BASE}foods/${encodeURIComponent(searchQuery)}`);
       const data = await res.json();
       if (Array.isArray(data)) {
         setFoods(data);
