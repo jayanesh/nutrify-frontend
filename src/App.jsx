@@ -133,7 +133,7 @@ export default function App() {
   // 2. GET /foods (Protected)
   const fetchAllFoods = async () => {
     try {
-      const res = await fetch(`${API_BASE}/foods`, {
+      const res = await fetch(`${API_BASE}/foods/getfoods`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
