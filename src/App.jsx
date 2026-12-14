@@ -256,7 +256,7 @@ export default function App() {
     };
 
     try {
-      const res = await fetch(`${API_BASE}/addnewfood`, {
+      const res = await fetch(`${API_BASE}/foods/addnewfood`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -285,7 +285,7 @@ export default function App() {
   // 8. GET /users (Admin Only)
   const fetchAllUsers = async () => {
     try {
-      const res = await fetch(`${API_BASE}/users`, {
+      const res = await fetch(`${API_BASE}/users/users`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
