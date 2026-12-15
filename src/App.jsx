@@ -188,9 +188,12 @@ export default function App() {
     };
 
     try {
-      const res = await fetch(`${API_BASE}/addFoodTrack`, {
+      const res = await fetch(`${API_BASE}/tracks/addFoodTrack`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
@@ -210,7 +213,9 @@ export default function App() {
     if (!user?.id) return;
     setSelectedDate('');
     try {
-      const res = await fetch(`${API_BASE}/mytrack/${user.id}`);
+      const res = await fetch(`${API_BASE}/tracks/myTrack/${user.id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       const data = await res.json();
       if (Array.isArray(data)) {
         setTrackList(data);
@@ -230,7 +235,9 @@ export default function App() {
       return;
     }
     try {
-      const res = await fetch(`${API_BASE}/mytrack/${user.id}/${dateVal}`);
+      const res = await fetch(`${API_BASE}/tracks/myTrack/${user.id}/${dateVal}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       const data = await res.json();
       if (Array.isArray(data)) {
         setTrackList(data);
